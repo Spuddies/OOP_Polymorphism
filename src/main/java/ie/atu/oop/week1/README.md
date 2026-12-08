@@ -1,0 +1,10 @@
+## 1. What is the difference between the reference type and the object type in Product p = new Book(...)?
+Product is the reference type, and Book is the object type. In Product p = new Book(), Product tells the compiler which methods you can call through p. new Book() creates the actual object. This works because Book extends Product, so every Book is a Product.
+## 2. Why does p.getAuthor() fail to compile when p refers to a Book?
+p.getAuthor() fails because Product has no getAuthor() method. The compiler checks the declared type of p, which is Product. If you declare the variable as Book p = new Book(), then p.getAuthor() compiles because Book defines that method.
+## 3. Why does product.calculatePrice() return different results for different products in the same loop?
+product.calculatePrice() uses the actual object’s version of the method. This is called runtime polymorphism. In your loop, the €45 book uses Book.calculatePrice() and returns €40.50 after a 10% discount. The €100 headphones use Electronics.calculatePrice() and return €95.00 after a 5% discount. The €10 notebook uses Product.calculatePrice() and returns €10.00.
+## 4. What is the purpose of @Override and how does it help detect mistakes?
+@Override asks the compiler to check that a method overrides an inherited method. For example, if you accidentally wrote calculateprice() with a lowercase p, @Override would flag the mistake. Without the annotation, Java would accept it as a separate method, and the loop would still call the inherited calculatePrice().
+## 5. Why did ProductService not need to change when Electronics was introduced?
+ProductService already works with any Product subclass. Its addProduct(Product product) method can accept an Electronics object, and its ArrayList<Product> can store it. The existing loop calls product.calculatePrice(), so putting the 5% discount in Electronics.calculatePrice() was enough.
