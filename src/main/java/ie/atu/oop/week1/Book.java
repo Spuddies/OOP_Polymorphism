@@ -13,4 +13,8 @@ public class Book extends Product {
     public String toString() {
         return super.toString() + " | Author: " + author;
     }
+    @Override
+    public double calculatePrice() {
+        return getPrice() * 0.90;
+    }
 }
