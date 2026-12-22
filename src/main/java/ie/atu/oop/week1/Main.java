@@ -6,6 +6,6 @@ public class Main {
         Printable second = new Invoice("INV-1001", 75.0);
         System.out.println(first.getDisplayText());
         System.out.println(second.getDisplayText());
-        System.out.println(first.calculatePrice());
+
     }
 }
